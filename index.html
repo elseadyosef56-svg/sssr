@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yosef System Technology (YST)</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=Inter:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="glass-header">
+        <div class="container header-container">
+            <div class="logo">
+                <span class="logo-text">YST</span>
+                <span class="logo-full">Yosef System Technology</span>
+            </div>
+            <div class="header-actions">
+                <button id="langToggle" class="lang-btn">
+                    <span class="lang-text">EN</span>
+                    <i class="fa-solid fa-globe"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero observe-me">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title" data-i18n="headline">احصل على خدمات احترافية لتقنية المعلومات والبرمجة!</h1>
+                <p class="hero-subtitle" data-i18n="subheadline">أحدث التقنيات وأفضل معايير الجودة لتنمية أعمالك
+                    وتطويرها.</p>
+                <button class="btn-primary hover-3d" id="openOrderModal">
+                    <span data-i18n="orderNow">اطلب الآن</span>
+                    <i class="fa-solid fa-arrow-left arrow-icon"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Background decorative blobs -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </section>
+
+    <!-- Interactive Services Section -->
+    <section class="services-preview-section observe-me">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 data-i18n="ourServices">خدماتنا</h2>
+                <p data-i18n="servicesDesc">استكشف مجموعة الخدمات التي نقدمها بأعلى جودة وسرعة.</p>
+            </div>
+            <div class="services-showcase" id="servicesShowcase">
+                <!-- Loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section observe-me">
+        <div class="container stats-container">
+            <div class="stat-box">
+                <i class="fa-solid fa-face-smile stat-icon"></i>
+                <h3 class="counter" data-target="850">0</h3>
+                <p data-i18n="happyClients">عميل سعيد</p>
+            </div>
+            <div class="stat-box">
+                <i class="fa-solid fa-check-double stat-icon"></i>
+                <h3 class="counter" data-target="1200">0</h3>
+                <p data-i18n="completedProjects">طلب منجز</p>
+            </div>
+            <div class="stat-box">
+                <i class="fa-solid fa-star stat-icon"></i>
+                <h3 class="counter" data-target="5">0</h3>
+                <p data-i18n="rating">تقييم ممتاز</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section observe-me">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 data-i18n="clientsFeedback">آراء العملاء</h2>
+            </div>
+            <div class="carousel">
+                <div class="carousel-track">
+                    <div class="testimonial-card">
+                        <p class="rating">⭐⭐⭐⭐⭐</p>
+                        <p class="review" data-i18n="review1">"خدمة احترافية جداً، وتصميم الموقع كان أفضل مما توقعت.
+                            شكراً فريق YST."</p>
+                        <h4 data-i18n="client1">- أحمد خالد</h4>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="rating">⭐⭐⭐⭐⭐</p>
+                        <p class="review" data-i18n="review2">"سرعة في التنفيذ وجودة عالية في العمل، التطبيق كان رائع
+                            ومميز."</p>
+                        <h4 data-i18n="client2">- سارة محمد</h4>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="rating">⭐⭐⭐⭐⭐</p>
+                        <p class="review" data-i18n="review3">"تصميم الكروت ذو طابع فخم جداً، انصح بالتعامل معهم."</p>
+                        <h4 data-i18n="client3">- شركة النخبة</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overlay & Modal -->
+    <div class="overlay" id="orderOverlay">
+        <div class="modal-glass">
+            <button class="close-btn" id="closeModalBtn">&times;</button>
+
+            <div class="modal-body">
+                <!-- Step 1: Select Service -->
+                <div id="step1" class="modal-step active">
+                    <div class="modal-header">
+                        <h2 data-i18n="selectService">اختر الخدمة</h2>
+                        <p data-i18n="selectServiceDesc">اختر نوع الخدمة التي ترغب بطلبها</p>
+                    </div>
+                    <div class="services-grid" id="modalServicesGrid">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <!-- Step 2: Options & Preview -->
+                <div id="step2" class="modal-step">
+                    <button class="back-btn" id="backToStep1">
+                        <i class="fa-solid fa-arrow-right"></i> <span data-i18n="back">رجوع</span>
+                    </button>
+                    <div class="split-layout">
+                        <!-- Options Form -->
+                        <div class="options-pane">
+                            <h3 data-i18n="serviceOptions">تفاصيل الخدمة</h3>
+                            <div class="service-image-header" id="selectedServiceImg"></div>
+
+                            <div class="options-form" id="optionsFormContainer">
+                                <!-- Options filled by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Preview Card -->
+                        <div class="preview-pane">
+                            <div class="preview-card-3d">
+                                <div class="preview-header">
+                                    <i class="fa-solid fa-bolt"></i>
+                                    <h3 data-i18n="preview">معاينة الطلب</h3>
+                                </div>
+                                <div class="preview-body">
+                                    <div class="preview-row">
+                                        <span class="label" data-i18n="serviceType">الخدمة:</span>
+                                        <span class="value" id="previewServiceName">-</span>
+                                    </div>
+                                    <div class="preview-row">
+                                        <span class="label" data-i18n="selectedOption">الخيار:</span>
+                                        <span class="value" id="previewOption">-</span>
+                                    </div>
+                                    <div class="preview-row">
+                                        <span class="label" data-i18n="deliveryTime">المدة:</span>
+                                        <span class="value duration" id="previewTime">-</span>
+                                    </div>
+                                </div>
+                                <button class="btn-primary w-100 hover-3d mt-4" id="goToStep3"
+                                    data-i18n="continue">متابعة</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Customer Info -->
+                <div id="step3" class="modal-step">
+                    <button class="back-btn" id="backToStep2">
+                        <i class="fa-solid fa-arrow-right"></i> <span data-i18n="back">رجوع</span>
+                    </button>
+                    <div class="modal-header">
+                        <h2 data-i18n="customerInfo">معلوماتك</h2>
+                        <p data-i18n="customerInfoDesc">يرجى تعبئة البيانات لإرسال الطلب</p>
+                    </div>
+
+                    <form id="orderForm" class="customer-form">
+                        <div class="input-group">
+                            <input type="text" id="cusName" class="glass-input" required>
+                            <label for="cusName" data-i18n="fullName">الاسم الكامل</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="tel" id="cusPhone" class="glass-input" required>
+                            <label for="cusPhone" data-i18n="phone">رقم الهاتف</label>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" id="cusEmail" class="glass-input">
+                            <label for="cusEmail" data-i18n="email">البريد الإلكتروني (اختياري)</label>
+                        </div>
+                        <div class="input-group">
+                            <textarea id="cusNotes" class="glass-input" rows="3"></textarea>
+                            <label for="cusNotes" data-i18n="notes">ملاحظات إضافية (اختياري)</label>
+                        </div>
+
+                        <div class="security-badge">
+                            <i class="fa-solid fa-shield-check"></i>
+                            <span data-i18n="securityText">بياناتك آمنة بالكامل ولن يتم مشاركتها مع أي طرف ثالث.</span>
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-submit press-3d w-100">
+                            <i class="fa-brands fa-whatsapp ws-icon"></i>
+                            <span data-i18n="sendOrder">إرسال الطلب عبر واتساب</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Success Message -->
+                <div id="stepSuccess" class="modal-step text-center">
+                    <div class="success-icon-wrap">
+                        <i class="fa-solid fa-check success-icon"></i>
+                    </div>
+                    <h2 class="mt-4" data-i18n="successTitle">تم إرسال طلبك بنجاح!</h2>
+                    <p data-i18n="successMsg" class="mt-2 text-muted">سنتواصل معك خلال 24 ساعة.</p>
+                    <button class="btn-primary mt-4" id="closeSuccessBtn" data-i18n="close">إغلاق</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>
